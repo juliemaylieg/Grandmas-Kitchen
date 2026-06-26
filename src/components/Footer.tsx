@@ -43,14 +43,19 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm">
               {nav.map((item) => (
                 <li key={item.href}>
-                  <a href={item.href} className="transition-colors hover:text-cream">
+                  <a href={`/${item.href}`} className="transition-colors hover:text-cream">
                     {item.label}
                   </a>
                 </li>
               ))}
               <li>
-                <a href="#reserve" className="transition-colors hover:text-cream">
+                <a href="/#reserve" className="transition-colors hover:text-cream">
                   Reservations
+                </a>
+              </li>
+              <li>
+                <a href="/phu-quoc-soap" className="transition-colors hover:text-cream">
+                  Soap House
                 </a>
               </li>
             </ul>

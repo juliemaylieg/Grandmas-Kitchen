@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
@@ -82,6 +83,15 @@ export default function Nav() {
               <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
+          <Link
+            href="/phu-quoc-soap"
+            className={`group relative text-sm font-medium transition-colors duration-300 ${
+              scrolled ? "text-ink-soft hover:text-ink" : "text-cream/85 hover:text-cream"
+            }`}
+          >
+            Soap House
+            <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
+          </Link>
           <a
             href="#reserve"
             className="rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-cream shadow-sm shadow-terracotta-deep/25 transition-all duration-300 hover:bg-terracotta-deep hover:shadow-md hover:shadow-terracotta-deep/35 active:scale-[0.97]"
@@ -147,6 +157,19 @@ export default function Nav() {
                     {item.label}
                   </motion.a>
                 ))}
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.12 + nav.length * 0.06 }}
+                >
+                  <Link
+                    href="/phu-quoc-soap"
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-line py-4 font-display text-2xl text-ink"
+                  >
+                    Soap House
+                  </Link>
+                </motion.div>
               </div>
 
               <a

@@ -5,10 +5,13 @@ import Story from "@/components/Story";
 import Specialties from "@/components/Specialties";
 import Menu from "@/components/Menu";
 import Gallery from "@/components/Gallery";
+import Testimonials from "@/components/Testimonials";
 import Visit from "@/components/Visit";
+import FAQ from "@/components/FAQ";
 import Reservation from "@/components/Reservation";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
+import { faqs } from "@/lib/faq";
 
 // Structured data for rich search results.
 function JsonLd() {
@@ -47,11 +50,26 @@ function JsonLd() {
       { "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: "17:00", closes: "22:00" },
     ],
   };
+  const faqData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqData) }}
+      />
+    </>
   );
 }
 
@@ -67,8 +85,10 @@ export default function Home() {
         <Specialties />
         <Menu />
         <Gallery />
+        <Testimonials />
         <Reservation />
         <Visit />
+        <FAQ />
       </main>
       <Footer />
     </>

@@ -26,6 +26,63 @@ export function Ornament(props: SVGProps<SVGSVGElement>) {
   );
 }
 
+/** Five-star rating row (filled) */
+export function Stars({ count = 5, ...props }: { count?: number } & SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      viewBox={`0 0 ${count * 20} 20`}
+      fill="currentColor"
+      aria-label={`${count} out of 5 stars`}
+      role="img"
+      {...props}
+    >
+      {Array.from({ length: count }).map((_, i) => (
+        <path
+          key={i}
+          transform={`translate(${i * 20}, 0)`}
+          d="M10 1.5l2.47 5.01 5.53.8-4 3.9.94 5.51L10 14.6l-4.95 2.6.94-5.5-4-3.9 5.53-.8L10 1.5z"
+        />
+      ))}
+    </svg>
+  );
+}
+
+/** Bar of soap with bubbles — for the soap-house pages */
+export function SoapBar(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
+      <rect
+        x="7"
+        y="20"
+        width="34"
+        height="20"
+        rx="6"
+        fill="currentColor"
+        opacity="0.16"
+      />
+      <rect
+        x="7"
+        y="20"
+        width="34"
+        height="20"
+        rx="6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+      />
+      <path
+        d="M12 26c2.5-1.4 6-1.4 8.5 0"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
+      <circle cx="31" cy="13" r="4" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="38" cy="9" r="2.4" stroke="currentColor" strokeWidth="1.4" />
+      <circle cx="24" cy="9" r="2" stroke="currentColor" strokeWidth="1.3" opacity="0.8" />
+    </svg>
+  );
+}
+
 /** A row of paper-lantern strings for decorative use */
 export function LanternString(props: SVGProps<SVGSVGElement>) {
   return (
