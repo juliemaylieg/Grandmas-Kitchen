@@ -50,7 +50,7 @@ export default function Story() {
             >
               <Image
                 src="/images/story/chef-portrait.jpg"
-                alt="Chef in a traditional Vietnamese áo dài at Grandma's Kitchen"
+                alt="The lantern-lit terrace and bar at Grandma's Kitchen, framed by garden plants"
                 width={500}
                 height={650}
                 sizes="(max-width: 1024px) 40vw, 22vw"
