@@ -11,80 +11,51 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 type Shot = { src: string; alt: string; span: string };
 
+// Ambiance only — no plated dishes. Nine curated shots of the space.
 const shots: Shot[] = [
   {
     src: "/images/gallery/facade.jpg",
     alt: "Lantern-draped facade of Grandma's Kitchen by day",
+    span: "col-span-2",
+  },
+  {
+    src: "/images/gallery/entrance.jpg",
+    alt: "Garden entrance framed by greenery, lanterns and a vintage motorbike",
     span: "row-span-2",
   },
   {
-    src: "/images/gallery/banquet.jpg",
-    alt: "Guests sharing a long banquet table under warm lights",
-    span: "",
-  },
-  {
-    src: "/images/gallery/produce.jpg",
-    alt: "Baskets of fresh island vegetables and fruit",
-    span: "",
-  },
-  {
-    src: "/images/gallery/dining-wide.jpg",
-    alt: "The yellow dining room with thatched roof and vintage motorbike",
+    src: "/images/gallery/dining-yellow.jpg",
+    alt: "The sunny yellow dining room under a thatched roof, hung with silk lanterns",
     span: "col-span-2",
+  },
+  {
+    src: "/images/gallery/grandma-corner.jpg",
+    alt: "A corner of family photographs above a wooden cabinet and antique scales",
+    span: "row-span-2",
   },
   {
     src: "/images/gallery/window.jpg",
-    alt: "Window display of clay teapots, plants and a red fan",
-    span: "row-span-2",
-  },
-  {
-    src: "/images/gallery/spring-rolls-plate.jpg",
-    alt: "Golden fried spring rolls with herbs on a bamboo tray",
+    alt: "Window display of clay teapots, plants and a red folding fan",
     span: "",
   },
   {
-    src: "/images/gallery/bar.jpg",
-    alt: "Cosy bar corner with hanging lanterns and bottles",
-    span: "",
-  },
-  {
-    src: "/images/gallery/street.jpg",
-    alt: "Quiet island lane with lanterns leading to the restaurant",
+    src: "/images/gallery/interior-moto.jpg",
+    alt: "Warm wooden interior with a ceramics shelf, mural and vintage motorbike",
     span: "col-span-2",
   },
   {
-    src: "/images/gallery/garden-view.jpg",
-    alt: "Dining room ceramics shelf framed by garden light from the windows",
+    src: "/images/gallery/dining-corner.jpg",
+    alt: "Cosy dining corner with family photographs, a red fan and a glowing lantern",
+    span: "",
+  },
+  {
+    src: "/images/gallery/facade-night.jpg",
+    alt: "The facade glowing with colourful silk lanterns at night",
     span: "col-span-2",
   },
   {
-    src: "/images/gallery/window-frames.jpg",
-    alt: "Hanging plants in a barred window beneath family sketches",
-    span: "row-span-2",
-  },
-  {
-    src: "/images/gallery/roast-chicken.jpg",
-    alt: "Whole roasted chicken with herbs, cucumber and dipping sauce",
-    span: "",
-  },
-  {
-    src: "/images/gallery/banh-xeo.jpg",
-    alt: "Crispy Vietnamese bánh xèo pancake with fresh herbs",
-    span: "",
-  },
-  {
-    src: "/images/gallery/banh-beo-spread.jpg",
-    alt: "A banana-leaf spread of steamed bánh bèo rice cakes for the table",
-    span: "col-span-2",
-  },
-  {
-    src: "/images/gallery/pork-platter.jpg",
-    alt: "Grilled pork with rice noodles and herbs on a woven tray",
-    span: "",
-  },
-  {
-    src: "/images/gallery/dining-empty.jpg",
-    alt: "The dining room by daylight, lanterns lit beneath the thatched roof",
+    src: "/images/gallery/banquet.jpg",
+    alt: "Guests sharing a lively dinner at the long table under the lanterns",
     span: "col-span-2",
   },
 ];
@@ -136,7 +107,7 @@ export default function Gallery() {
         </div>
 
         <Stagger
-          className="mt-14 grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[210px] sm:gap-4 lg:grid-cols-4"
+          className="mt-14 grid grid-flow-dense auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[210px] sm:gap-4 lg:grid-cols-4"
           amount={0.05}
         >
           {shots.map((shot, i) => (
