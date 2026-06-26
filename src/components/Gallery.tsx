@@ -52,6 +52,41 @@ const shots: Shot[] = [
     alt: "Quiet island lane with lanterns leading to the restaurant",
     span: "col-span-2",
   },
+  {
+    src: "/images/gallery/garden-view.jpg",
+    alt: "Dining room ceramics shelf framed by garden light from the windows",
+    span: "col-span-2",
+  },
+  {
+    src: "/images/gallery/window-frames.jpg",
+    alt: "Hanging plants in a barred window beneath family sketches",
+    span: "row-span-2",
+  },
+  {
+    src: "/images/gallery/roast-chicken.jpg",
+    alt: "Whole roasted chicken with herbs, cucumber and dipping sauce",
+    span: "",
+  },
+  {
+    src: "/images/gallery/banh-xeo.jpg",
+    alt: "Crispy Vietnamese bánh xèo pancake with fresh herbs",
+    span: "",
+  },
+  {
+    src: "/images/gallery/banh-beo-spread.jpg",
+    alt: "A banana-leaf spread of steamed bánh bèo rice cakes for the table",
+    span: "col-span-2",
+  },
+  {
+    src: "/images/gallery/pork-platter.jpg",
+    alt: "Grilled pork with rice noodles and herbs on a woven tray",
+    span: "",
+  },
+  {
+    src: "/images/gallery/dining-empty.jpg",
+    alt: "The dining room by daylight, lanterns lit beneath the thatched roof",
+    span: "col-span-2",
+  },
 ];
 
 export default function Gallery() {
