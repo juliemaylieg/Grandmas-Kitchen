@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Grandma's Kitchen — Design tokens
+   Elegant, warm French–Vietnamese palette inspired by the
+   brand's mustard-gold logo and lantern-lit interior.
+   ============================================================ */
+
+@theme {
+  /* Surfaces */
+  --color-cream: #fbf6ec;
+  --color-cream-deep: #f3e7d4;
+  --color-paper: #fffaf2;
+  --color-ink: #241910;
+  --color-ink-soft: #5c4a39;
+  --color-ink-faint: #8a7765;
+
+  /* Brand */
+  --color-gold: #c0892d;
+  --color-gold-deep: #946315;
+  --color-gold-soft: #e7c889;
+  --color-terracotta: #b23a22;
+  --color-terracotta-deep: #8a2a16;
+  --color-jade: #2e5141;
+  --color-jade-deep: #1d362a;
+
+  /* Lines & support */
+  --color-line: rgba(36, 25, 16, 0.12);
+  --color-line-strong: rgba(36, 25, 16, 0.22);
+  --color-night: #1a120a;
+
+  /* Fonts (wired to next/font variables in layout.tsx) */
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Animations */
+  --animate-marquee: marquee 38s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1.04) translateY(0);
+  }
+  to {
+    transform: scale(1.16) translateY(-1.5%);
+  }
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-feature-settings: "kern", "liga";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold-soft);
+  color: var(--color-ink);
+}
+
+/* Display headings */
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Small uppercase label / eyebrow */
+.eyebrow {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+/* Thin decorative gold rule with center diamond */
+.rule-gold {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-gold);
+}
+.rule-gold::before,
+.rule-gold::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(
+    to var(--dir, right),
+    transparent,
+    var(--color-gold-soft)
+  );
+}
+
+/* Reservation form inputs */
+.res-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-cream);
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.res-input::placeholder {
+  color: var(--color-ink-faint);
+}
+.res-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: 0 0 0 3px rgba(192, 137, 45, 0.18);
+}
+
+/* Dotted price leader */
+.leader {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-line-strong);
+  margin: 0 0.6rem 0.35rem;
+  min-width: 1.5rem;
+}
+
+/* Focus ring — accessible, on-brand */
+:where(a, button, [tabindex], input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-gold-deep);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Custom scrollbar (desktop) */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-cream-deep);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-gold);
+    border: 3px solid var(--color-cream-deep);
+    border-radius: 99px;
+  }
+}
+
+/* Ken Burns hero motion */
+.kenburns {
+  animation: kenburns 18s var(--ease-out-soft) forwards;
+}
+
+/* Fixed grain overlay — breaks up flat color sections */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Reduced motion: disable all the showy stuff */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .kenburns {
+    animation: none;
+  }
+}
