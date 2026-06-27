@@ -37,9 +37,10 @@ export const site = {
     "https://www.google.com/maps/search/?api=1&query=118%2F3+Tr%E1%BA%A7n+H%C6%B0ng+%C4%90%E1%BA%A1o%2C+D%C6%B0%C6%A1ng+%C4%90%C3%B4ng%2C+Ph%C3%BA+Qu%E1%BB%91c",
 } as const;
 
+// `key` indexes into the translated nav labels (see lib/i18n/strings.ts).
 export const nav = [
-  { label: "Story", href: "#story" },
-  { label: "Menu", href: "#menu" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Visit", href: "#visit" },
+  { key: "story", href: "#story" },
+  { key: "menu", href: "#menu" },
+  { key: "gallery", href: "#gallery" },
+  { key: "visit", href: "#visit" },
 ] as const;

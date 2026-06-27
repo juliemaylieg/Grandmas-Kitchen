@@ -5,34 +5,36 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Reveal } from "./motion";
 import { Ornament } from "./icons";
-import { menu, formatPrice, type Dish } from "@/lib/menu";
+import { menu, formatPrice, accent, type Dish } from "@/lib/menu";
+import { useLang } from "@/lib/i18n/provider";
+import type { Lang } from "@/lib/i18n/config";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-function DishRow({ dish }: { dish: Dish }) {
+function DishRow({ dish, lang }: { dish: Dish; lang: Lang }) {
   return (
     <li className="flex flex-col gap-0.5 py-3">
       <div className="flex items-baseline">
-        <span className="font-display text-lg font-medium text-ink">{dish.name}</span>
+        <span className="font-display text-lg font-medium text-ink">{dish.name[lang]}</span>
         <span className="leader" aria-hidden="true" />
         <span className="font-display text-lg font-semibold tabular-nums text-terracotta">
           {formatPrice(dish.price)}
         </span>
       </div>
       <div className="flex items-baseline gap-2 text-sm">
-        <span className="italic text-ink-faint">{dish.nameVi}</span>
+        <span className="italic text-ink-faint">{accent(dish.name, lang)}</span>
         {dish.priceAlt && (
           <span className="text-ink-faint">
-            · {dish.priceAlt.label} {formatPrice(dish.priceAlt.price)}
+            · {dish.priceAlt.label[lang]} {formatPrice(dish.priceAlt.price)}
           </span>
         )}
       </div>
-      {dish.tags?.map((t) => (
+      {dish.tags?.map((tag) => (
         <span
-          key={t}
+          key={tag.en}
           className="mt-0.5 text-xs uppercase tracking-wider text-gold-deep"
         >
-          {t}
+          {tag[lang]}
         </span>
       ))}
     </li>
@@ -40,6 +42,7 @@ function DishRow({ dish }: { dish: Dish }) {
 }
 
 export default function Menu() {
+  const { lang, t } = useLang();
   const [active, setActive] = useState(menu[0].id);
   const category = menu.find((c) => c.id === active)!;
   const featured = category.groups
@@ -55,18 +58,18 @@ export default function Menu() {
           <Reveal className="flex justify-center">
             <div className="flex items-center gap-3 text-gold-deep">
               <Ornament className="h-5 w-5" />
-              <span className="eyebrow">The Menu</span>
+              <span className="eyebrow">{t.menu.eyebrow}</span>
               <Ornament className="h-5 w-5" />
             </div>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-semibold text-ink sm:text-5xl">
-              Everything is homemade
+              {t.menu.heading}
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-soft">
-              Prices in Vietnamese đồng. Vegetarian options throughout — just ask.
+              {t.menu.sub}
             </p>
           </Reveal>
         </div>
@@ -75,7 +78,7 @@ export default function Menu() {
         <Reveal delay={0.12}>
           <div
             role="tablist"
-            aria-label="Menu categories"
+            aria-label={t.menu.categoriesAria}
             className="mt-12 flex flex-wrap items-center justify-center gap-2 sm:gap-3"
           >
             {menu.map((c) => {
@@ -98,13 +101,13 @@ export default function Menu() {
                     />
                   )}
                   <span className="relative flex flex-col items-center leading-tight">
-                    {c.title}
+                    {c.title[lang]}
                     <span
                       className={`text-[0.62rem] font-normal italic ${
                         selected ? "text-gold-soft" : "text-ink-faint"
                       }`}
                     >
-                      {c.titleVi}
+                      {accent(c.title, lang)}
                     </span>
                   </span>
                 </button>
@@ -125,7 +128,7 @@ export default function Menu() {
             className="mt-12"
           >
             <p className="mx-auto max-w-2xl text-center font-display text-xl italic text-ink-soft">
-              {category.blurb}
+              {category.blurb[lang]}
             </p>
 
             {/* Featured photo strip */}
@@ -133,7 +136,7 @@ export default function Menu() {
               <div className="mt-10 grid grid-cols-3 gap-3 sm:gap-5">
                 {featured.map((d, i) => (
                   <motion.figure
-                    key={d.name}
+                    key={d.name.en}
                     initial={{ opacity: 0, scale: 0.96 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, ease: EASE, delay: 0.1 + i * 0.08 }}
@@ -142,7 +145,7 @@ export default function Menu() {
                     <div className="relative aspect-square">
                       <Image
                         src={d.image!}
-                        alt={d.name}
+                        alt={d.name[lang]}
                         fill
                         sizes="(max-width: 640px) 33vw, 22vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -150,7 +153,7 @@ export default function Menu() {
                       <div className="absolute inset-0 bg-gradient-to-t from-night/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     </div>
                     <figcaption className="absolute inset-x-0 bottom-0 translate-y-2 p-3 text-cream opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                      <span className="font-display text-sm font-medium">{d.name}</span>
+                      <span className="font-display text-sm font-medium">{d.name[lang]}</span>
                     </figcaption>
                   </motion.figure>
                 ))}
@@ -160,16 +163,16 @@ export default function Menu() {
             {/* Dish lists */}
             <div className="mt-12 grid gap-x-14 gap-y-10 md:grid-cols-2">
               {category.groups.map((group, gi) => (
-                <div key={group.heading ?? gi}>
+                <div key={group.heading?.en ?? gi}>
                   {group.heading && (
                     <h3 className="mb-1 flex items-center gap-3 font-display text-sm font-semibold uppercase tracking-[0.18em] text-gold-deep">
-                      {group.heading}
+                      {group.heading[lang]}
                       <span className="h-px flex-1 bg-line" />
                     </h3>
                   )}
                   <ul className="divide-y divide-line">
                     {group.dishes.map((dish) => (
-                      <DishRow key={dish.name} dish={dish} />
+                      <DishRow key={dish.name.en} dish={dish} lang={lang} />
                     ))}
                   </ul>
                 </div>

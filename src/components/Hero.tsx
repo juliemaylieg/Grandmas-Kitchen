@@ -4,10 +4,12 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { site } from "@/lib/site";
+import { useT } from "@/lib/i18n/provider";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Hero() {
+  const t = useT();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -52,7 +54,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
         >
-          Since {site.since} · Dương Đông, Phú Quốc
+          {t.common.since} {site.since} · Dương Đông, Phú Quốc
         </motion.p>
 
         <h1 className="mt-6 font-display text-5xl font-semibold leading-[1.05] sm:text-7xl md:text-8xl">
@@ -81,8 +83,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease: EASE, delay: 0.7 }}
         >
-          Vietnamese soul, French finesse — homemade on the island, served under
-          the lanterns.
+          {t.hero.subtitle}
         </motion.p>
 
         <motion.div
@@ -95,13 +96,13 @@ export default function Hero() {
             href="#reserve"
             className="w-full rounded-full bg-terracotta px-8 py-4 text-sm font-semibold tracking-wide text-cream shadow-lg shadow-terracotta-deep/30 transition-all duration-300 hover:bg-terracotta-deep hover:shadow-xl hover:shadow-terracotta-deep/40 active:scale-[0.97] sm:w-auto"
           >
-            Reserve a Table
+            {t.common.reserve}
           </a>
           <a
             href="#menu"
             className="w-full rounded-full border border-cream/40 px-8 py-4 text-sm font-semibold tracking-wide text-cream backdrop-blur-sm transition-all duration-300 hover:border-cream hover:bg-cream/10 active:scale-[0.97] sm:w-auto"
           >
-            Explore the Menu
+            {t.hero.exploreMenu}
           </a>
         </motion.div>
       </motion.div>

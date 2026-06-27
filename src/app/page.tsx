@@ -55,8 +55,8 @@ function JsonLd() {
     "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
+      name: f.q.en,
+      acceptedAnswer: { "@type": "Answer", text: f.a.en },
     })),
   };
   return (

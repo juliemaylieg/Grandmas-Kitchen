@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+import { LanguageProvider } from "@/lib/i18n/provider";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -70,7 +71,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <div className="grain-overlay" aria-hidden="true" />
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );

@@ -6,61 +6,27 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 import { Ornament } from "./icons";
+import { useT } from "@/lib/i18n/provider";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-type Shot = { src: string; alt: string; span: string };
-
-// Ambiance only — no plated dishes. Nine curated shots of the space.
-const shots: Shot[] = [
-  {
-    src: "/images/gallery/facade.jpg",
-    alt: "Lantern-draped facade of Grandma's Kitchen by day",
-    span: "col-span-2",
-  },
-  {
-    src: "/images/gallery/entrance.jpg",
-    alt: "Garden entrance framed by greenery, lanterns and a vintage motorbike",
-    span: "row-span-2",
-  },
-  {
-    src: "/images/gallery/dining-yellow.jpg",
-    alt: "The sunny yellow dining room under a thatched roof, hung with silk lanterns",
-    span: "col-span-2",
-  },
-  {
-    src: "/images/gallery/grandma-corner.jpg",
-    alt: "A corner of family photographs above a wooden cabinet and antique scales",
-    span: "row-span-2",
-  },
-  {
-    src: "/images/gallery/window.jpg",
-    alt: "Window display of clay teapots, plants and a red folding fan",
-    span: "",
-  },
-  {
-    src: "/images/gallery/interior-moto.jpg",
-    alt: "Warm wooden interior with a ceramics shelf, mural and vintage motorbike",
-    span: "col-span-2",
-  },
-  {
-    src: "/images/gallery/dining-corner.jpg",
-    alt: "Cosy dining corner with family photographs, a red fan and a glowing lantern",
-    span: "",
-  },
-  {
-    src: "/images/gallery/facade-night.jpg",
-    alt: "The facade glowing with colourful silk lanterns at night",
-    span: "col-span-2",
-  },
-  {
-    src: "/images/gallery/banquet.jpg",
-    alt: "Guests sharing a lively dinner at the long table under the lanterns",
-    span: "col-span-2",
-  },
+// Ambiance only — no plated dishes. Nine curated shots of the space; the
+// captions (alt text) live in lib/i18n/strings.ts under gallery.shots, matched
+// to this list by index.
+const shots: { src: string; span: string }[] = [
+  { src: "/images/gallery/facade.jpg", span: "col-span-2" },
+  { src: "/images/gallery/entrance.jpg", span: "row-span-2" },
+  { src: "/images/gallery/dining-yellow.jpg", span: "col-span-2" },
+  { src: "/images/gallery/grandma-corner.jpg", span: "row-span-2" },
+  { src: "/images/gallery/window.jpg", span: "" },
+  { src: "/images/gallery/interior-moto.jpg", span: "col-span-2" },
+  { src: "/images/gallery/dining-corner.jpg", span: "" },
+  { src: "/images/gallery/facade-night.jpg", span: "col-span-2" },
+  { src: "/images/gallery/banquet.jpg", span: "col-span-2" },
 ];
 
 export default function Gallery() {
+  const t = useT();
   const [index, setIndex] = useState<number | null>(null);
 
   const close = useCallback(() => setIndex(null), []);
@@ -95,13 +61,13 @@ export default function Gallery() {
           <Reveal className="flex justify-center">
             <div className="flex items-center gap-3 text-gold-deep">
               <Ornament className="h-5 w-5" />
-              <span className="eyebrow">A Look Inside</span>
+              <span className="eyebrow">{t.gallery.eyebrow}</span>
               <Ornament className="h-5 w-5" />
             </div>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-semibold text-ink sm:text-5xl">
-              Lanterns, herbs & a yellow dining room
+              {t.gallery.heading}
             </h2>
           </Reveal>
         </div>
@@ -116,11 +82,11 @@ export default function Gallery() {
                 type="button"
                 onClick={() => setIndex(i)}
                 className="group relative h-full w-full overflow-hidden rounded-2xl ring-1 ring-line"
-                aria-label={`Open image: ${shot.alt}`}
+                aria-label={`${t.gallery.openImage}: ${t.gallery.shots[i]}`}
               >
                 <Image
                   src={shot.src}
-                  alt={shot.alt}
+                  alt={t.gallery.shots[i]}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                   className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
@@ -146,7 +112,7 @@ export default function Gallery() {
             <button
               onClick={close}
               className="absolute right-4 top-4 z-10 rounded-full bg-cream/10 p-2.5 text-cream transition-colors hover:bg-cream/20 sm:right-6 sm:top-6"
-              aria-label="Close"
+              aria-label={t.gallery.close}
             >
               <X className="h-6 w-6" strokeWidth={1.5} />
             </button>
@@ -154,14 +120,14 @@ export default function Gallery() {
             <button
               onClick={prev}
               className="absolute left-3 z-10 rounded-full bg-cream/10 p-2.5 text-cream transition-colors hover:bg-cream/20 sm:left-6"
-              aria-label="Previous image"
+              aria-label={t.gallery.prev}
             >
               <ChevronLeft className="h-7 w-7" strokeWidth={1.5} />
             </button>
             <button
               onClick={next}
               className="absolute right-3 z-10 rounded-full bg-cream/10 p-2.5 text-cream transition-colors hover:bg-cream/20 sm:right-6"
-              aria-label="Next image"
+              aria-label={t.gallery.next}
             >
               <ChevronRight className="h-7 w-7" strokeWidth={1.5} />
             </button>
@@ -177,7 +143,7 @@ export default function Gallery() {
               <div className="relative overflow-hidden rounded-xl shadow-2xl shadow-night/50">
                 <Image
                   src={shots[index].src}
-                  alt={shots[index].alt}
+                  alt={t.gallery.shots[index]}
                   width={1400}
                   height={1000}
                   sizes="90vw"
@@ -185,7 +151,7 @@ export default function Gallery() {
                 />
               </div>
               <figcaption className="mt-4 max-w-xl text-center text-sm text-cream/80">
-                {shots[index].alt}
+                {t.gallery.shots[index]}
               </figcaption>
             </motion.figure>
           </motion.div>

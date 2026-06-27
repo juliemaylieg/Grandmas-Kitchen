@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
 import { Instagram, MapPin } from "lucide-react";
 import { WhatsAppIcon } from "./icons";
 import { nav, site } from "@/lib/site";
+import { useT } from "@/lib/i18n/provider";
 
 export default function Footer() {
+  const t = useT();
   return (
     <footer className="bg-night text-cream/80">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
@@ -30,32 +34,33 @@ export default function Footer() {
               </div>
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/65">
-              Homemade Vietnamese &amp; French cuisine on Phú Quốc island since{" "}
-              {site.since}. Pull up a stool beneath the lanterns.
+              {t.footer.taglinePre}
+              {site.since}
+              {t.footer.taglinePost}
             </p>
           </div>
 
           {/* Explore */}
           <div className="md:justify-self-center">
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
-              Explore
+              {t.footer.explore}
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               {nav.map((item) => (
                 <li key={item.href}>
                   <a href={`/${item.href}`} className="transition-colors hover:text-cream">
-                    {item.label}
+                    {t.nav[item.key]}
                   </a>
                 </li>
               ))}
               <li>
                 <a href="/#reserve" className="transition-colors hover:text-cream">
-                  Reservations
+                  {t.footer.reservations}
                 </a>
               </li>
               <li>
                 <a href="/phu-quoc-soap" className="transition-colors hover:text-cream">
-                  Soap House
+                  {t.footer.soap}
                 </a>
               </li>
             </ul>
@@ -64,7 +69,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-soft">
-              Visit & Contact
+              {t.footer.visitContact}
             </h3>
             <address className="mt-4 space-y-3 text-sm not-italic">
               <a
@@ -79,7 +84,7 @@ export default function Footer() {
                 </span>
               </a>
               <p className="pl-6">
-                {site.hours.days}
+                {t.visit.days}
                 <br />
                 {site.hours.lunch} &amp; {site.hours.dinner}
               </p>
@@ -107,8 +112,8 @@ export default function Footer() {
 
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-cream/10 pt-6 text-xs text-cream/50 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Grandma&apos;s Kitchen · Bếp Bà Ngoại. All
-            rights reserved.
+            © {new Date().getFullYear()} Grandma&apos;s Kitchen · Bếp Bà Ngoại.{" "}
+            {t.footer.rights}
           </p>
           <p>Dương Đông · Phú Quốc · Vietnam</p>
         </div>

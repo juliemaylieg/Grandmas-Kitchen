@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { Reveal, Stagger, StaggerItem } from "./motion";
 import { Ornament } from "./icons";
 import { faqs } from "@/lib/faq";
+import { useLang } from "@/lib/i18n/provider";
 
 export default function FAQ() {
+  const { lang, t } = useLang();
   return (
     <section id="faq" className="relative bg-cream py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -13,17 +17,17 @@ export default function FAQ() {
             <Reveal>
               <div className="flex items-center gap-3 text-gold-deep">
                 <Ornament className="h-5 w-5" />
-                <span className="eyebrow">Good to Know</span>
+                <span className="eyebrow">{t.faq.eyebrow}</span>
               </div>
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-5 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-                Questions, answered
+                {t.faq.heading}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-5 max-w-sm text-lg text-ink-soft">
-                Anything else? Message us on{" "}
+                {t.faq.subPre}
                 <a
                   href="https://wa.me/84798000953"
                   target="_blank"
@@ -31,8 +35,8 @@ export default function FAQ() {
                   className="font-medium text-terracotta underline-offset-4 hover:underline"
                 >
                   WhatsApp
-                </a>{" "}
-                — we usually reply within the hour.
+                </a>
+                {t.faq.subPost}
               </p>
             </Reveal>
           </div>
@@ -41,29 +45,28 @@ export default function FAQ() {
               collapsed accordion. */}
           <Stagger className="divide-y divide-line" amount={0.08}>
             {faqs.map((item) => (
-              <StaggerItem key={item.q} y={16}>
+              <StaggerItem key={item.q.en} y={16}>
                 <div className="py-6 first:pt-0">
                   <h3 className="flex gap-3 font-display text-xl font-medium text-ink">
                     <span aria-hidden="true" className="text-gold">
                       —
                     </span>
-                    {item.q}
+                    {item.q[lang]}
                   </h3>
                   <p className="mt-2 pl-7 leading-relaxed text-ink-soft">
-                    {item.a.includes("Grandma's Soap House") ? (
+                    {item.id === "soap" ? (
                       <>
-                        Yes — our sister shop,{" "}
+                        {t.faq.soapPre}
                         <Link
                           href="/phu-quoc-soap"
                           className="font-medium text-terracotta underline-offset-4 hover:underline"
                         >
-                          Grandma&apos;s Soap House
+                          {t.faq.soapLink}
                         </Link>
-                        , is right across the lane, with handmade natural soaps and
-                        Vietnamese crafts.
+                        {t.faq.soapPost}
                       </>
                     ) : (
-                      item.a
+                      item.a[lang]
                     )}
                   </p>
                 </div>

@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { Reveal } from "./motion";
 import { Ornament } from "./icons";
 import { site } from "@/lib/site";
+import { useT } from "@/lib/i18n/provider";
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +18,7 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
 }
 
 export default function Story() {
+  const t = useT();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -64,10 +66,10 @@ export default function Story() {
             className="absolute -bottom-6 left-1/2 -translate-x-1/2 rounded-full bg-terracotta px-6 py-4 text-center text-cream shadow-lg shadow-terracotta-deep/35 sm:left-auto sm:right-6 sm:translate-x-0"
           >
             <span className="block font-display text-2xl font-semibold leading-none">
-              Est. {site.since}
+              {t.story.est} {site.since}
             </span>
             <span className="mt-1 block text-[0.6rem] uppercase tracking-[0.2em] text-gold-soft">
-              Made with love
+              {t.story.madeWithLove}
             </span>
           </Reveal>
         </div>
@@ -75,37 +77,31 @@ export default function Story() {
         {/* Copy */}
         <div>
           <Reveal>
-            <SectionEyebrow>Our Story</SectionEyebrow>
+            <SectionEyebrow>{t.story.eyebrow}</SectionEyebrow>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-semibold leading-tight text-ink sm:text-5xl">
-              Recipes passed down,
-              <span className="italic text-gold-deep"> finished with French flair.</span>
+              {t.story.headingLead}
+              <span className="italic text-gold-deep">{t.story.headingAccent}</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              Bếp Bà Ngoại — “Grandma’s Kitchen” — began in {site.since} with a simple
-              idea: cook the way grandmother did. Everything is homemade, from the
-              rice-paper rolls folded each morning to the slow clay-pot braises that
-              perfume the dining room.
+              {t.story.para1}
             </p>
           </Reveal>
           <Reveal delay={0.15}>
             <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-              Half the menu honours Vietnamese tradition with island-fresh herbs and
-              Phú Quốc fish sauce; the other half brings a French hand to duck confit,
-              lamb and fresh-made pasta. Two kitchens, one table — pull up a stool
-              beneath the lanterns and stay a while.
+              {t.story.para2}
             </p>
           </Reveal>
 
           <Reveal delay={0.2}>
             <div className="mt-9 grid grid-cols-3 gap-6 border-t border-line pt-8">
               {[
-                { n: "100%", l: "Homemade" },
-                { n: "2", l: "Cuisines" },
-                { n: `${new Date().getFullYear() - site.since}+`, l: "Years on the island" },
+                { n: "100%", l: t.story.statHomemade },
+                { n: "2", l: t.story.statCuisines },
+                { n: `${new Date().getFullYear() - site.since}+`, l: t.story.statYears },
               ].map((s) => (
                 <div key={s.l}>
                   <div className="font-display text-3xl font-semibold text-terracotta sm:text-4xl">

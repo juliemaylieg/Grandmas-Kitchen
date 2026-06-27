@@ -3,8 +3,10 @@
 import { Reveal, Stagger, StaggerItem } from "./motion";
 import { Ornament, Stars } from "./icons";
 import { reviews } from "@/lib/reviews";
+import { useT } from "@/lib/i18n/provider";
 
 export default function Testimonials() {
+  const t = useT();
   return (
     <section
       id="reviews"
@@ -25,19 +27,19 @@ export default function Testimonials() {
           <Reveal className="flex justify-center">
             <div className="flex items-center gap-3 text-gold-deep">
               <Ornament className="h-5 w-5" />
-              <span className="eyebrow">Kind Words</span>
+              <span className="eyebrow">{t.testimonials.eyebrow}</span>
               <Ornament className="h-5 w-5" />
             </div>
           </Reveal>
           <Reveal delay={0.05}>
             <h2 className="mt-5 font-display text-4xl font-semibold text-ink sm:text-5xl">
-              Loved by travellers from{" "}
-              <span className="italic text-gold-deep">around the world</span>
+              {t.testimonials.headingLead}
+              <span className="italic text-gold-deep">{t.testimonials.headingAccent}</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p className="mt-4 text-lg text-ink-soft">
-              A few words from guests who pulled up a stool beneath the lanterns.
+              {t.testimonials.sub}
             </p>
           </Reveal>
         </div>
@@ -61,7 +63,7 @@ export default function Testimonials() {
                       {r.name}
                     </div>
                     <div className="truncate text-xs text-ink-faint">
-                      {r.origin} · via {r.source}
+                      {r.origin} · {t.testimonials.via} {r.source}
                     </div>
                   </div>
                   <span className="ml-auto whitespace-nowrap text-xs text-ink-faint">

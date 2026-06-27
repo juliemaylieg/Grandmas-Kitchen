@@ -1,16 +1,10 @@
-import { Ornament } from "./icons";
+"use client";
 
-const words = [
-  "Homemade Daily",
-  "Vietnamese & French",
-  "Phú Quốc Fish Sauce",
-  "Garden-Fresh",
-  "Since 2019",
-  "Family Recipes",
-  "Lantern-Lit Terrace",
-];
+import { Ornament } from "./icons";
+import { useT } from "@/lib/i18n/provider";
 
 export default function Marquee() {
+  const words = useT().marquee;
   return (
     <div className="relative flex overflow-hidden border-y border-line bg-jade py-4 text-gold-soft">
       <div className="flex shrink-0 animate-[var(--animate-marquee)] items-center gap-8 pr-8">

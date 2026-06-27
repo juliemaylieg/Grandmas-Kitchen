@@ -4,8 +4,10 @@ import { Clock, MapPin, Phone, Mail, Instagram } from "lucide-react";
 import { Reveal } from "./motion";
 import { Ornament, WhatsAppIcon } from "./icons";
 import { site } from "@/lib/site";
+import { useT } from "@/lib/i18n/provider";
 
 export default function Visit() {
+  const t = useT();
   return (
     <section id="visit" className="relative bg-jade-deep py-24 text-cream sm:py-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -15,35 +17,34 @@ export default function Visit() {
             <Reveal>
               <div className="flex items-center gap-3 text-gold-soft">
                 <Ornament className="h-5 w-5" />
-                <span className="eyebrow">Find Us</span>
+                <span className="eyebrow">{t.visit.eyebrow}</span>
               </div>
             </Reveal>
             <Reveal delay={0.05}>
               <h2 className="mt-5 font-display text-4xl font-semibold sm:text-5xl">
-                Come for dinner under the lanterns
+                {t.visit.heading}
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
               <p className="mt-4 max-w-md text-lg text-cream/75">
-                Tucked just off Trần Hưng Đạo in Dương Đông — a short ride from the
-                night market and the main beaches.
+                {t.visit.sub}
               </p>
             </Reveal>
 
             <div className="mt-10 space-y-6">
               <Reveal delay={0.12}>
-                <InfoRow icon={<Clock className="h-5 w-5" strokeWidth={1.6} />} title="Opening Hours">
-                  <p className="text-cream/85">{site.hours.days}</p>
+                <InfoRow icon={<Clock className="h-5 w-5" strokeWidth={1.6} />} title={t.visit.hoursTitle}>
+                  <p className="text-cream/85">{t.visit.days}</p>
                   <p className="mt-1 font-display text-lg">
-                    Lunch {site.hours.lunch}
+                    {t.visit.lunch} {site.hours.lunch}
                     <span className="mx-2 text-gold-soft">·</span>
-                    Dinner {site.hours.dinner}
+                    {t.visit.dinner} {site.hours.dinner}
                   </p>
                 </InfoRow>
               </Reveal>
 
               <Reveal delay={0.16}>
-                <InfoRow icon={<MapPin className="h-5 w-5" strokeWidth={1.6} />} title="Address">
+                <InfoRow icon={<MapPin className="h-5 w-5" strokeWidth={1.6} />} title={t.visit.addressTitle}>
                   <p className="text-cream/85">{site.address.line1}</p>
                   <p className="text-cream/85">{site.address.line2}</p>
                   <a
@@ -52,13 +53,13 @@ export default function Visit() {
                     rel="noopener noreferrer"
                     className="mt-1 inline-block text-gold-soft underline-offset-4 hover:underline"
                   >
-                    Open in Google Maps →
+                    {t.common.openMaps} →
                   </a>
                 </InfoRow>
               </Reveal>
 
               <Reveal delay={0.2}>
-                <InfoRow icon={<Phone className="h-5 w-5" strokeWidth={1.6} />} title="Reservations & Takeaway">
+                <InfoRow icon={<Phone className="h-5 w-5" strokeWidth={1.6} />} title={t.visit.reservationsTitle}>
                   <div className="flex flex-wrap gap-x-5 gap-y-1">
                     {site.phones.map((p) => (
                       <a
@@ -97,7 +98,7 @@ export default function Visit() {
                   href={`mailto:${site.email}`}
                   className="inline-flex items-center gap-2 rounded-full bg-cream/10 px-5 py-3 text-sm font-semibold text-cream ring-1 ring-cream/20 transition-colors hover:bg-cream/20"
                 >
-                  <Mail className="h-5 w-5" strokeWidth={1.6} /> Email
+                  <Mail className="h-5 w-5" strokeWidth={1.6} /> {t.visit.email}
                 </a>
               </div>
             </Reveal>

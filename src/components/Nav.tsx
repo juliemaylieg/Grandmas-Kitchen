@@ -6,8 +6,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { nav, site } from "@/lib/site";
+import { useT } from "@/lib/i18n/provider";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Nav() {
+  const t = useT();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -79,7 +82,7 @@ export default function Nav() {
                 scrolled ? "text-ink-soft hover:text-ink" : "text-cream/85 hover:text-cream"
               }`}
             >
-              {item.label}
+              {t.nav[item.key]}
               <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
@@ -89,26 +92,30 @@ export default function Nav() {
               scrolled ? "text-ink-soft hover:text-ink" : "text-cream/85 hover:text-cream"
             }`}
           >
-            Soap House
+            {t.nav.soap}
             <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
           </Link>
+          <LanguageSwitcher tone={scrolled ? "light" : "dark"} />
           <a
             href="#reserve"
             className="rounded-full bg-terracotta px-5 py-2.5 text-sm font-semibold text-cream shadow-sm shadow-terracotta-deep/25 transition-all duration-300 hover:bg-terracotta-deep hover:shadow-md hover:shadow-terracotta-deep/35 active:scale-[0.97]"
           >
-            Reserve a Table
+            {t.common.reserve}
           </a>
         </div>
 
         {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={() => setOpen(true)}
-          className={`md:hidden ${scrolled ? "text-ink" : "text-cream"}`}
-          aria-label="Open menu"
-        >
-          <Menu className="h-7 w-7" strokeWidth={1.5} />
-        </button>
+        <div className="flex items-center gap-4 md:hidden">
+          <LanguageSwitcher tone={scrolled ? "light" : "dark"} />
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className={scrolled ? "text-ink" : "text-cream"}
+            aria-label="Open menu"
+          >
+            <Menu className="h-7 w-7" strokeWidth={1.5} />
+          </button>
+        </div>
       </nav>
 
       {/* Mobile sheet */}
@@ -132,7 +139,7 @@ export default function Nav() {
               transition={{ type: "spring", damping: 30, stiffness: 260 }}
             >
               <div className="flex items-center justify-between">
-                <span className="eyebrow text-gold-deep">Menu</span>
+                <span className="eyebrow text-gold-deep">{t.nav.menuLabel}</span>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -154,7 +161,7 @@ export default function Nav() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.12 + i * 0.06 }}
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                   </motion.a>
                 ))}
                 <motion.div
@@ -167,7 +174,7 @@ export default function Nav() {
                     onClick={() => setOpen(false)}
                     className="block border-b border-line py-4 font-display text-2xl text-ink"
                   >
-                    Soap House
+                    {t.nav.soap}
                   </Link>
                 </motion.div>
               </div>
@@ -177,10 +184,10 @@ export default function Nav() {
                 onClick={() => setOpen(false)}
                 className="mt-auto rounded-full bg-terracotta px-6 py-4 text-center font-semibold text-cream shadow-lg shadow-terracotta-deep/30 transition-transform duration-200 active:scale-[0.97]"
               >
-                Reserve a Table
+                {t.common.reserve}
               </a>
               <p className="mt-5 text-center text-sm text-ink-soft">
-                {site.hours.days} · {site.hours.lunch} & {site.hours.dinner}
+                {t.visit.days} · {site.hours.lunch} & {site.hours.dinner}
               </p>
             </motion.div>
           </motion.div>
