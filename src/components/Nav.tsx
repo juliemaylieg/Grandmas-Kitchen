@@ -88,12 +88,21 @@ export default function Nav() {
             </a>
           ))}
           <Link
-            href="/phu-quoc-soap"
+            href="/grandmas-corner"
             className={`group relative text-sm font-medium transition-colors duration-300 ${
               scrolled ? "text-ink-soft hover:text-ink" : "text-cream/85 hover:text-cream"
             }`}
           >
-            {t.nav.soap}
+            {t.nav.corner}
+            <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
+          </Link>
+          <Link
+            href="/phu-quoc-guide"
+            className={`group relative text-sm font-medium transition-colors duration-300 ${
+              scrolled ? "text-ink-soft hover:text-ink" : "text-cream/85 hover:text-cream"
+            }`}
+          >
+            {t.nav.guide}
             <span className="absolute -bottom-1.5 left-0 h-px w-0 bg-gold transition-all duration-300 group-hover:w-full" />
           </Link>
           <LanguageSwitcher tone={scrolled ? "light" : "dark"} />
@@ -174,11 +183,24 @@ export default function Nav() {
                   transition={{ delay: 0.12 + nav.length * 0.06 }}
                 >
                   <Link
-                    href="/phu-quoc-soap"
+                    href="/grandmas-corner"
                     onClick={() => setOpen(false)}
                     className="block border-b border-line py-4 font-display text-2xl text-ink"
                   >
-                    {t.nav.soap}
+                    {t.nav.corner}
+                  </Link>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.12 + (nav.length + 1) * 0.06 }}
+                >
+                  <Link
+                    href="/phu-quoc-guide"
+                    onClick={() => setOpen(false)}
+                    className="block border-b border-line py-4 font-display text-2xl text-ink"
+                  >
+                    {t.nav.guide}
                   </Link>
                 </motion.div>
               </div>

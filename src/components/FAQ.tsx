@@ -54,16 +54,16 @@ export default function FAQ() {
                     {item.q[lang]}
                   </h3>
                   <p className="mt-2 pl-7 leading-relaxed text-ink-soft">
-                    {item.id === "soap" ? (
+                    {item.id === "corner" ? (
                       <>
-                        {t.faq.soapPre}
+                        {t.faq.cornerPre}
                         <Link
-                          href="/phu-quoc-soap"
+                          href="/grandmas-corner"
                           className="font-medium text-terracotta underline-offset-4 hover:underline"
                         >
-                          {t.faq.soapLink}
+                          {t.faq.cornerLink}
                         </Link>
-                        {t.faq.soapPost}
+                        {t.faq.cornerPost}
                       </>
                     ) : (
                       item.a[lang]

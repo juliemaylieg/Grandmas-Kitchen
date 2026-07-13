@@ -47,38 +47,39 @@ export function Stars({ count = 5, ...props }: { count?: number } & SVGProps<SVG
   );
 }
 
-/** Bar of soap with bubbles — for the soap-house pages */
-export function SoapBar(props: SVGProps<SVGSVGElement>) {
+/** Phin coffee cup with rising steam — for the Grandma's Corner café page */
+export function CoffeePhin(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 48 48" fill="none" aria-hidden="true" {...props}>
-      <rect
-        x="7"
-        y="20"
-        width="34"
-        height="20"
-        rx="6"
+      {/* cup body */}
+      <path
+        d="M11 22h22l-2.2 15a4 4 0 0 1-4 3.4H17.2a4 4 0 0 1-4-3.4L11 22z"
         fill="currentColor"
         opacity="0.16"
       />
-      <rect
-        x="7"
-        y="20"
-        width="34"
-        height="20"
-        rx="6"
+      <path
+        d="M11 22h22l-2.2 15a4 4 0 0 1-4 3.4H17.2a4 4 0 0 1-4-3.4L11 22z"
         stroke="currentColor"
         strokeWidth="1.6"
+        strokeLinejoin="round"
       />
+      {/* handle */}
       <path
-        d="M12 26c2.5-1.4 6-1.4 8.5 0"
+        d="M33 25h3.5a3.5 3.5 0 0 1 0 7H32"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      {/* phin filter resting on top */}
+      <rect x="14" y="17" width="16" height="3.4" rx="1.7" stroke="currentColor" strokeWidth="1.4" />
+      {/* steam */}
+      <path
+        d="M19 12c0-2 2-2.4 2-4.4M25 12c0-2 2-2.4 2-4.4"
         stroke="currentColor"
         strokeWidth="1.4"
         strokeLinecap="round"
         opacity="0.7"
       />
-      <circle cx="31" cy="13" r="4" stroke="currentColor" strokeWidth="1.5" />
-      <circle cx="38" cy="9" r="2.4" stroke="currentColor" strokeWidth="1.4" />
-      <circle cx="24" cy="9" r="2" stroke="currentColor" strokeWidth="1.3" opacity="0.8" />
     </svg>
   );
 }

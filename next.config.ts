@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [
+      // The soap shop page became the Grandma's Corner café.
+      { source: "/phu-quoc-soap", destination: "/grandmas-corner", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

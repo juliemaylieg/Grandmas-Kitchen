@@ -59,8 +59,13 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a href="/phu-quoc-soap" className="transition-colors hover:text-cream">
-                  {t.footer.soap}
+                <a href="/grandmas-corner" className="transition-colors hover:text-cream">
+                  {t.footer.corner}
+                </a>
+              </li>
+              <li>
+                <a href="/phu-quoc-guide" className="transition-colors hover:text-cream">
+                  {t.footer.guide}
                 </a>
               </li>
             </ul>

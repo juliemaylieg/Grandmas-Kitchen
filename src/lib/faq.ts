@@ -91,16 +91,16 @@ export const faqs: QA[] = [
     },
   },
   {
-    id: "soap",
+    id: "corner",
     q: {
-      en: "Do you sell anything besides food?",
-      fr: "Vendez-vous autre chose que de la nourriture ?",
-      vi: "Các bạn có bán gì khác ngoài đồ ăn không?",
+      en: "Is there somewhere for coffee and dessert?",
+      fr: "Y a-t-il un endroit pour un café et un dessert ?",
+      vi: "Có chỗ nào để uống cà phê và ăn tráng miệng không?",
     },
     a: {
-      en: "Yes — our sister shop, Grandma's Soap House, is right across the lane, with handmade natural soaps and Vietnamese crafts.",
-      fr: "Oui — notre boutique sœur, Grandma's Soap House, se trouve juste en face, avec des savons naturels faits main et de l'artisanat vietnamien.",
-      vi: "Có — cửa hàng chị em Grandma's Soap House nằm ngay bên kia con hẻm, với xà phòng thiên nhiên làm thủ công và đồ thủ công Việt Nam.",
+      en: "Yes — Grandma's Corner, our little café right across from the restaurant, serves Vietnamese coffee and homemade desserts all day.",
+      fr: "Oui — Grandma's Corner, notre petit café juste en face du restaurant, sert café vietnamien et desserts maison toute la journée.",
+      vi: "Có — Grandma's Corner, quán cà phê nhỏ ngay đối diện nhà hàng, phục vụ cà phê Việt và món tráng miệng nhà làm suốt cả ngày.",
     },
   },
 ];
