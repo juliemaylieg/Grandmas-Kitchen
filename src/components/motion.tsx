@@ -1,7 +1,13 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import {
+  animate,
+  motion,
+  useInView,
+  useReducedMotion,
+  type Variants,
+} from "framer-motion";
+import { useEffect, useRef, type ReactNode } from "react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -59,6 +65,48 @@ export function Stagger({
     >
       {children}
     </motion.div>
+  );
+}
+
+/** Number that counts up from 0 when it scrolls into view, once. */
+export function CountUp({
+  value,
+  prefix = "",
+  suffix = "",
+  duration = 1.6,
+  className,
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  duration?: number;
+  className?: string;
+}) {
+  const reduce = useReducedMotion();
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !inView) return;
+    if (reduce) {
+      el.textContent = `${prefix}${value}${suffix}`;
+      return;
+    }
+    const controls = animate(0, value, {
+      duration,
+      ease: EASE,
+      onUpdate: (v) => {
+        el.textContent = `${prefix}${Math.round(v)}${suffix}`;
+      },
+    });
+    return () => controls.stop();
+  }, [inView, reduce, value, prefix, suffix, duration]);
+
+  return (
+    <span ref={ref} className={className}>
+      {prefix}0{suffix}
+    </span>
   );
 }
 

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { Reveal } from "./motion";
+import { CountUp, Reveal } from "./motion";
 import { Ornament } from "./icons";
 import { site } from "@/lib/site";
 import { useT } from "@/lib/i18n/provider";
@@ -99,13 +99,17 @@ export default function Story() {
           <Reveal delay={0.2}>
             <div className="mt-9 grid grid-cols-3 gap-6 border-t border-line pt-8">
               {[
-                { n: "100%", l: t.story.statHomemade },
-                { n: "2", l: t.story.statCuisines },
-                { n: `${new Date().getFullYear() - site.since}+`, l: t.story.statYears },
+                { n: 100, suffix: "%", l: t.story.statHomemade },
+                { n: 2, suffix: "", l: t.story.statCuisines },
+                {
+                  n: new Date().getFullYear() - site.since,
+                  suffix: "+",
+                  l: t.story.statYears,
+                },
               ].map((s) => (
                 <div key={s.l}>
                   <div className="font-display text-3xl font-semibold text-terracotta sm:text-4xl">
-                    {s.n}
+                    <CountUp value={s.n} suffix={s.suffix} />
                   </div>
                   <div className="mt-1 text-xs uppercase tracking-wider text-ink-faint">
                     {s.l}
