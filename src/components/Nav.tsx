@@ -30,7 +30,8 @@ export default function Nav() {
   }, [open]);
 
   return (
-    <header
+    <>
+      <header
       className={`fixed inset-x-0 top-0 z-[100] transition-all duration-500 ${
         scrolled
           ? "bg-cream/85 shadow-[0_1px_0_var(--color-line)] backdrop-blur-md"
@@ -117,8 +118,11 @@ export default function Nav() {
           </button>
         </div>
       </nav>
+      </header>
 
-      {/* Mobile sheet */}
+      {/* Mobile sheet — rendered outside <header> so the header's
+          backdrop-filter (added on scroll) doesn't become the containing
+          block for this fixed overlay and collapse its height. */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -193,6 +197,6 @@ export default function Nav() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
